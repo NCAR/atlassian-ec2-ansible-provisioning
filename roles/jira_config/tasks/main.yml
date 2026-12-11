@@ -103,7 +103,7 @@
     - "{{ atl_product_home }}/upmconfig"
     - "{{ atl_product_home }}/upmconfig/truststore"
 
-- name: Install Atlassian UPM cert bundles   
+- name: Install Atlassian UPM cert bundle(s)
   ansible.builtin.unarchive:
     src: "{{ item }}"
     dest: "{{ atl_product_home }}/upmconfig/truststore"
@@ -111,9 +111,29 @@
     group: "{{ atl_product_user }}"
     mode: '644'
     remote_src: yes
+    list_files: true
+  register: upm_cert_files
   with_items: "{{ atl_upm_cert_bundles }}"
 
+- name: Find existing cert files
+  ansible.builtin.find:
+    paths: "{{ atl_product_home }}/upmconfig/truststore"
+    recurse: true
+    file_type: any
+  register: existing_cert_files
+
+- name: Delete unmanaged cert files
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ existing_cert_files.files }}"
+  when: (item.path | relpath('{{ atl_product_home }}/upmconfig/truststore')) not in upm_cert_files.files
+
   
+
+#
+# Directory perms
+#
 - name: Limit permissions on the installer temp directory, recursively
   ansible.builtin.file:
     path: "{{ atl_installer_temp }}"

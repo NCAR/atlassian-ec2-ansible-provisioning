@@ -212,9 +212,10 @@ atl_ebs_filesystems:
 
 # REF: https://confluence.atlassian.com/upm/updating-atlassian-certificates-bundles-1489470540.html
 atl_upm_cert_bundles:
-  - https://confluence.atlassian.com/upm/files/1489470540/1489470538/1/1736436578459/atlassian_ca_bundle-v1.tar.gz
   - https://confluence.atlassian.com/upm/files/1489470540/1712980352/1/1767975334909/atlassian_ca_bundle-v2.tar.gz
+#  - https://confluence.atlassian.com/upm/files/1489470540/1489470538/1/1736436578459/atlassian_ca_bundle-v1.tar.gz
 
+  
 #
 # checkmk
 # https://galaxy.ansible.com/ui/repo/published/checkmk/general/content/role/agent/
