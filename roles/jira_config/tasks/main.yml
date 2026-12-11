@@ -119,15 +119,16 @@
   ansible.builtin.find:
     paths: "{{ atl_product_home }}/upmconfig/truststore"
     recurse: true
-    file_type: any
+    file_type: file
   register: existing_cert_files
 
 - name: Delete unmanaged cert files
   ansible.builtin.file:
-    path: "{{ item.path }}"
+    path: item.path
     state: absent
-  loop: "{{ existing_cert_files.files }}"
-  when: (item.path | relpath('{{ atl_product_home }}/upmconfig/truststore')) not in upm_cert_files.files
+  loop: existing_cert_files.files
+  when: item.path not in upm_cert_files.files
+#  when: (item.path | relpath(atl_product_home }/upmconfig/truststore')) not in upm_cert_files.files
 
   
 
