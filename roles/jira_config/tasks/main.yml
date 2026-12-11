@@ -126,8 +126,9 @@
   ansible.builtin.file:
     path: item.path
     state: absent
-  loop: existing_cert_files.files
+  loop: "{{ existing_cert_files.files | map(attribute='path') | list }}"
   when: item.path not in upm_cert_files.files
+#  with_items: 
 #  when: (item.path | relpath(atl_product_home }/upmconfig/truststore')) not in upm_cert_files.files
 
   
