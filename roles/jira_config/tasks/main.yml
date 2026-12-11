@@ -122,6 +122,16 @@
     file_type: file
   register: existing_cert_files
 
+- name: Dump upm_cert_files
+  ansible.builtin.debug:
+    var: upm_cert_files
+
+- name: Dump existing_cert_files
+  ansible.builtin.debug:
+    var: existing_cert_files
+
+    
+
 - name: Delete unmanaged cert files
   ansible.builtin.file:
     path: item.path
