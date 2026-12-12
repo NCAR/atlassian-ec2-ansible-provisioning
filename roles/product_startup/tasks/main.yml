@@ -12,3 +12,57 @@
     - Restart Product
     - Reload systemd
     
+#
+# App signing certs
+#
+- name: Create upmconfig/truststore directory hierarchy
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: 0755
+    owner: root
+    group: "{{ atl_product_user }}"
+  with_items:
+    - "{{ atl_upm_truststore_root }}"
+    - "{{ atl_upm_truststore_root }}/upmconfig/truststore"
+
+- name: Install Atlassian UPM cert bundle(s)
+  ansible.builtin.unarchive:
+    src: "{{ item }}"
+    dest: "{{ atl_product_home }}/upmconfig/truststore"
+    owner: root
+    group: "{{ atl_product_user }}"
+    mode: '644'
+    remote_src: yes
+    list_files: true
+  register: upm_cert_bundles_files
+  with_items: "{{ atl_upm_cert_bundles }}"
+
+- name: set fact upm_cert_bundles_files_paths
+  ansible.builtin.set_fact:
+    upm_cert_bundles_files_paths: "{{ upm_cert_bundles_files.results | map(attribute='files') | flatten | map('regex_replace', '^(.*)$', atl_product_home + '/upmconfig/truststore/' + '\\1') }}"
+
+- name: Find existing cert files
+  ansible.builtin.find:
+    paths: "{{ atl_product_home }}/upmconfig/truststore"
+    recurse: true
+    file_type: file
+    hidden: true
+  register: existing_cert_files
+
+- name: set fact existing_cert_files_paths
+  ansible.builtin.set_fact:
+    existing_cert_files_paths: "{{ existing_cert_files['files'] | map(attribute='path') }}"
+
+- name: Set fact for files to be deleted
+  ansible.builtin.set_fact:
+    cert_files_to_delete: "{{ existing_cert_files_paths | difference(upm_cert_bundles_files_paths) }}"
+
+- name: Delete unmanaged cert files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  with_items: "{{ cert_files_to_delete }}"
+
+
+    

@@ -113,6 +113,13 @@ atl_product_shared_home_map:
   crowd: "shared"
 atl_product_home_shared: "{{ atl_shared_mountpoint }}/{{ atl_product_shared_home_map[atl_product_family] }}"
 
+atl_upm_truststore_map:
+  confluence: "{{ atl_product_home }}/upmconfig"
+  jira: "{{ atl_product_home }}/upmconfig"
+  crowd: "{{ atl_product_home_shared }}/upmconfig"
+atl_upm_truststore_root: "{{ atl_upm_truststore_map[atl_product_family] }}"
+
+
 atl_product_shared_plugins: "{{ atl_product_home_shared }}/plugins/installed-plugins"
 atl_product_installation_base: "{{ atl_installation_base }}/{{ atl_product_edition }}"
 atl_product_installation_versioned: "{{ atl_product_installation_base }}/{{ atl_product_version }}"
