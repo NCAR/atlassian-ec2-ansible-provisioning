@@ -24,12 +24,12 @@
     group: "{{ atl_product_user }}"
   with_items:
     - "{{ atl_upm_truststore_root }}"
-    - "{{ atl_upm_truststore_root }}/upmconfig/truststore"
+    - "{{ atl_upm_truststore_root }}/truststore"
 
 - name: Install Atlassian UPM cert bundle(s)
   ansible.builtin.unarchive:
     src: "{{ item }}"
-    dest: "{{ atl_product_home }}/upmconfig/truststore"
+    dest: "{{ atl_upm_truststore_root }}/truststore"
     owner: root
     group: "{{ atl_product_user }}"
     mode: '644'
@@ -44,7 +44,7 @@
 
 - name: Find existing cert files
   ansible.builtin.find:
-    paths: "{{ atl_product_home }}/upmconfig/truststore"
+    paths: "{{ atl_upm_truststore_root }}/truststore"
     recurse: true
     file_type: file
     hidden: true
