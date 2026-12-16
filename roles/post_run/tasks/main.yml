@@ -7,4 +7,6 @@
 #   command: /usr/bin/snap refresh
 
 - name: Disable automatic snap refresh
-  command: /usr/bin/snap refresh --hold=forever    
+  ansible.builtin.command: /usr/bin/snap refresh --hold=forever    
+  register: cmd_result
+  changed_when: cmd_result.rc != 0

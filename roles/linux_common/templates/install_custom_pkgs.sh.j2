@@ -1,6 +1,7 @@
 #!/bin/bash
-
 # Install custom packages from s3
+
+set -e
 
 S3_PATH="{{ atl_s3_path }}"
 s3_pkg_base="$(dirname $S3_PATH)/packages"

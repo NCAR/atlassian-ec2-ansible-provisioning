@@ -67,8 +67,11 @@
     mode: "0550"
 
 - name: Run install_custom_pkgs.sh
-  ansible.builtin.script: /usr/local/bin/install_custom_pkgs.sh
-    
+  ansible.builtin.command: /usr/local/bin/install_custom_pkgs.sh
+  register: cmd_result
+  changed_when: cmd_result.rc != 0
+  
+  
 # Primarily to be run via ssm
 - name: Script to upgrade all packages and reboot
   ansible.builtin.copy:
