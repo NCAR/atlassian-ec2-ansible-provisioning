@@ -53,11 +53,9 @@
     state: "present"
 
 # Several tasks in this role are not idempotent
-- name: Run checkmk agent role in block to suppress changes
-  block:
-  - name: Import checkmk agent role
-    ansible.builtin.import_role:
-      name: checkmk.general.agent
+- name: Import checkmk agent role
+  ansible.builtin.include_role:
+    name: checkmk.general.agent
   changed_when: false
 
 - name: Download jolokia agent jar
