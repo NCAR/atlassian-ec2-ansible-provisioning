@@ -11,8 +11,7 @@
 - name: "Get nvme device"
   ansible.builtin.command: "readlink {{ item.key }}"
   register: nvme_device
-  register: cmd_result
-  changed_when: cmd_result.rc != 0
+  changed_when: nvme_device.rc != 0
 
 - name: "Create an xfs filesystem on /dev/{{ nvme_device.stdout }}"
   community.general.filesystem:
