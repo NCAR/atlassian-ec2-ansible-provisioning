@@ -51,10 +51,12 @@
         folder: "{{ checkmk_agent_folder }}"
 #        position: "top"
     state: "present"
-  
+
+# Several tasks in this role are not idempotent
 - name: Import checkmk agent role
   ansible.builtin.import_role:
     name: checkmk.general.agent
+    changed_when: false
 
 - name: Download jolokia agent jar
   ansible.builtin.get_url:
